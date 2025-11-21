@@ -1,0 +1,48 @@
+/* style.css
+    Gradient background with an Apple phone image.
+    Place your phone image next to this file as "apple-phone.png" or adjust the URL below.
+*/
+
+:root{
+  --grad-1: #5ee7df;
+  --grad-2: #b490ca;
+  --bg-dark: #0f172a;
+}
+
+/* Full-viewport gradient with phone image overlay */
+html,body{
+  height:100%;
+  margin:0;
+  background-color: var(--bg-dark);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Background layers: image on top of a soft translucent gradient */
+body{
+  min-height:100vh;
+  /* Ensure the image file path is correct (relative to this CSS file) */
+  background-image:
+     url("./apple-phone.png"), /* phone image (top layer) */
+     linear-gradient(135deg, rgba(94,231,223,0.95), rgba(180,144,202,0.95)); /* gradient (bottom layer) */
+  background-repeat: no-repeat, no-repeat;
+  /* position phone to the right and keep gradient centered */
+  background-position: right 6% center, center;
+  /* size phone to be responsive and keep gradient covering entire area */
+  background-size: auto 80%, cover;
+  /* let the phone image appear clearly over the gradient */
+  background-blend-mode: normal, normal;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+}
+
+/* Optional helper: if you want the phone image to be more subtle on small screens */
+@media (max-width:700px){
+  body{
+     background-position: center top, center;
+     background-size: auto 60%, cover;
+     padding-top: 6rem;
+  }
+}
